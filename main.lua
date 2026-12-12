@@ -26,7 +26,7 @@ function love.load()
     local introWidth = 384
     local introWholeHeight = introWhole:getHeight()
     local introWholeWidth = introWhole:getWidth()
-    introTick = love.audio.newSource("assets/tiktok.mp3", "stream")
+    bgMusic = love.audio.newSource("assets/tiktok.mp3", "stream")
 
     for i=0,42 do
         table.insert(introFrames, love.graphics.newQuad(i*introWidth, 0, introWidth,introWholeHeight,introWholeWidth,introWholeHeight))
@@ -38,13 +38,11 @@ function love.load()
 end
 
 function love.update(dt)
-
+    bgMusic:play()
     -- Stage 1, intro --
     if stage == 1 then
+        bgMusic:play()
         introNumFrame = introNumFrame+(dt*introSpeed)
-        if introNumFrame < 7 then
-            introTick:play()
-        end
         if introNumFrame >= 43 then
             introNumFrame = 1
             stage = 2
@@ -55,8 +53,7 @@ function love.update(dt)
     end
     -- Stage 1 end --
     -- Stage 2, done w/ intro --  
-    if stage == 2 then
-        
+    if stage == 2 then    
     if love.keyboard.isDown("d") or love.keyboard.isDown("a") then
         playerNumFrame=playerNumFrame+(dt*10*(math.ceil(playerSpeed/50))/2)
         if playerNumFrame >= 6 then
