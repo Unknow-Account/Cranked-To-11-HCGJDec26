@@ -35,8 +35,6 @@ function love.load()
     introSpeed = 1
     introScaleY = (love.graphics.getHeight()/introWholeHeight)
     introScaleX = (love.graphics.getWidth()/introWidth)
-    print("Height", love.graphics.getHeight())
-    print("Width", love.graphics.getWidth())
 
 
     startScreenWhole = love.graphics.newImage("assets/Sprite-bg-0003.png")
@@ -50,6 +48,9 @@ function love.load()
     startScreenFrame = 1
     startScreenScaleX = (love.graphics.getHeight()/startScreenWholeHeight)
     startScreenScaleY = (love.graphics.getWidth()/startScreenWidth)
+    startScreenTimer = 10
+    s2LightingImage = love.graphics.newImage("assets/s2Lighting.png")
+    s2LightingSFX = love.audio.newSource("assets/lighting.mp3", "static")
 
 end
 
@@ -71,10 +72,29 @@ function love.update(dt)
         end
     end
     -- Stage 1 end --
-    
+    if love.keyboard.isDown("space") then
+        stage = 2
+    end
     -- Stage 2 Start --
     if stage == 2 then
-            
+        startScreenFrame = startScreenFrame+(dt*10)    
+        if startScreenFrame >=28 then
+            startScreenFrame = 1
+        end
+
+
+        startScreenTimer = startScreenTimer + (dt)
+        
+        if math.floor(startScreenTimer) == 11 and not(s2LightingLock) then
+            s2LightingX = love.math.random(10,love.graphics.getWidth())
+            s2Lighting = true
+            s2LightingLock = true
+            s2LightingSFX:play()
+        elseif startScreenTimer >= 11.5 then
+            s2Lighting = false
+            startScreenTimer = 0
+            s2LightingLock = false
+        end
 
 
 
@@ -124,7 +144,11 @@ function love.draw()
     end
     
     if stage == 2 then
+        if s2Lighting then
+            love.graphics.draw(s2LightingImage,s2LightingX, 190,0, startScreenScaleX, (startScreenScaleY+.7))
+        end
         love.graphics.draw(startScreenWhole, startScreenFrames[math.floor(startScreenFrame)], 0, 0,0, startScreenScaleX, startScreenScaleY)
+
     end
     
     if stage == 3 then
