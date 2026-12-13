@@ -1,9 +1,4 @@
 function love.load()
-
-
-
-
-
     stage = 1
     love.graphics.setDefaultFilter("nearest", "nearest")
     playerWhole = love.graphics.newImage("assets/Sprite-0002.png")
@@ -61,8 +56,23 @@ function love.load()
     startButtonY = love.graphics.getHeight()
     startButtonX = 200
     startButtonScale1 = (2)
+    -- actual game stuff :fear: :sob: --
 
+    ballonWhole = love.graphics.newImage("assets/ballon.png")
+    ballonFrames = {}
+    ballonWidth = 37
+    local ballonWholeHeight = ballonWhole:getHeight()
+    local ballonWholeWidth = ballonWhole:getWidth()
+    for i=0,15 do
+        table.insert(ballonFrames, love.graphics.newQuad(i*ballonWidth,0,ballonWidth,ballonWholeHeight,ballonWholeWidth, ballonWholeHeight))
+    end
+    ballonFrame = 1
+    ballonY = 0
+    ballonX = 0
+    ballonTimer = 2
+    ballonActive = false
 
+    Diff = 1
     debug = true
 end
 
@@ -134,7 +144,7 @@ function love.update(dt)
     end    
     -- Stage 2 End --
 
-    -- Stage 3, done w/ title --  
+    -- Stage 3, done w/ start button area screen thing --  
     if stage == 3 then    
     if love.keyboard.isDown("d") or love.keyboard.isDown("a") then
         playerNumFrame=playerNumFrame+(dt*10*(math.ceil(playerSpeed/50))/2)
@@ -164,6 +174,34 @@ function love.update(dt)
         playerX = 0
     end
 
+    if not(ballonActive) then
+        ballonTimer = ballonTimer+dt
+    end
+
+    if math.floor(ballonTimer) >= 2 then
+        ballonX = love.math.random(0,(love.graphics.getWidth()-ballonWidth))
+        ballonActive = true
+        ballonTimer = 0
+
+        ballonSetPre = love.math.random(1,3)
+        if ballonSetPre == 1 then
+            ballonSet = 1
+        else
+            ballonSet = (ballonSetPre*4)+1
+        end
+    end
+
+    if ballonActive then
+        ballonY = ballonY+(10*dt)
+        ballonFrame = ballonFrame+dt*2
+        if ballonFrame >= (ballonSet+3) then
+            ballonFrame = ballonSet
+        end
+        ballonX = ballonX-(love.math.random(-1,1)*dt*Diff)
+    end
+
+
+
 
     end
     -- Stage 3 end--
@@ -186,7 +224,13 @@ function love.draw()
     end
     
     if stage == 3 then
+        love.graphics.setBackgroundColor((86/255),(140/255),(253/255))
+        if ballonActive then 
+            love.graphics.draw(ballonWhole,ballonFrames[math.floor(ballonFrame)],ballonX, ballonY, 0, 2, 2)
+        end
         love.graphics.draw(playerWhole, playerFrames[math.floor(playerNumFrame)], math.floor(playerX), math.floor(playerY), 0, playerScale, playerScale)
+
+        
     end
 end
 
