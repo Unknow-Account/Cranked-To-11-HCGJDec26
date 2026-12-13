@@ -183,7 +183,7 @@ function love.update(dt)
     end
 
     if math.floor(ballonTimer) >= 1 then
-        ballonX = love.math.random(0,(love.graphics.getWidth()-ballonWidth))
+        ballonX = love.math.random(100,(love.graphics.getWidth()-ballonWidth-100))
         ballonActive = true
         ballonTimer = 0
 
@@ -213,6 +213,7 @@ function love.update(dt)
         ballonActive = false
         score = score + (1*Diff)
         ballonY = 0
+        ballonFrame = 1
     end
 
 
@@ -237,13 +238,14 @@ function love.draw()
     end
     
     if stage == 3 then
+        
         love.graphics.setBackgroundColor((86/255),(140/255),(253/255))
         if ballonActive then 
             love.graphics.draw(ballonWhole,ballonFrames[math.floor(ballonFrame)],ballonX, ballonY, 0, 2, 2)
         end
         love.graphics.draw(groundImg,0,(love.graphics.getHeight()-(groundImg:getHeight()*startScreenScaleY)),0,startScreenScaleX, startScreenScaleY)
         love.graphics.draw(playerWhole, playerFrames[math.floor(playerNumFrame)], math.floor(playerX), math.floor(playerY), 0, playerScale, playerScale)
-
+        love.graphics.print(score,100,500,0,2,2)
         
     end
 end
