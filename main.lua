@@ -73,6 +73,7 @@ function love.load()
     ballonActive = false
 
     Diff = 1
+    score = 0
 
     groundImg = love.graphics.newImage("assets/ground.png")
 
@@ -181,7 +182,7 @@ function love.update(dt)
         ballonTimer = ballonTimer+dt
     end
 
-    if math.floor(ballonTimer) >= 2 then
+    if math.floor(ballonTimer) >= 1 then
         ballonX = love.math.random(0,(love.graphics.getWidth()-ballonWidth))
         ballonActive = true
         ballonTimer = 0
@@ -195,16 +196,23 @@ function love.update(dt)
     end
 
     if ballonActive then
-        ballonY = ballonY+(10*dt)
+        ballonY = ballonY+(55*dt)
         ballonFrame = ballonFrame+dt*2
         if ballonFrame >= (ballonSet+3) then
             ballonFrame = ballonSet
         end
         ballonX = ballonX-(love.math.random(-1,1)*dt*Diff)
+
+        if ballonY > love.graphics.getHeight() then
+            ballonY = 0
+            ballonActive = false
+        end
     end
 
     if touchCheck(ballonX,ballonY,ballonWholeHeight,ballonWidth,playerX,playerY,playerWholeHeight,frame_width) then
-        print("touched!")
+        ballonActive = false
+        score = score + (1*Diff)
+        ballonY = 0
     end
 
 
@@ -251,10 +259,10 @@ end
 
 function touchCheck(x1,y1,h1,w1,x2,y2,h2,w2)
     if 
-    x1 < x2 +w2 and
+    x1 < x2 + w2 and
     x1 + w1 > x2 and
     y1 < y2 + h2 and
-    h1 +h1 > y2
+    y1 + h1 > y2
     then
         return true
     else return false end
