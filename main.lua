@@ -21,19 +21,34 @@ function love.load()
     playerSpeedBoost = 250
     playerScale = 3
 
-    introWhole = love.graphics.newImage("assets/Sprite-0001.png")
+    introWhole = love.graphics.newImage("assets/Sprite-0001-sheet.png")
     introFrames = {}
-    local introWidth = 384
+    local cols = 7
+    local rows = 6
+
     local introWholeHeight = introWhole:getHeight()
     local introWholeWidth = introWhole:getWidth()
-    bgMusic = love.audio.newSource("assets/tiktok.mp3", "stream")
+    local introHeight = introWholeHeight/rows
+    local introWidth = introWholeWidth/cols
+    bgMusic = love.audio.newSource("assets/tiktok.mp3", "static")
+    --legit gotta speed one who cares about var naming --
 
-    for i=0,42 do
-        table.insert(introFrames, love.graphics.newQuad(i*introWidth, 0, introWidth,introWholeHeight,introWholeWidth,introWholeHeight))
+    local col = 0
+    local row = 0
+    for i = 0, 41 do
+        table.insert(introFrames, love.graphics.newQuad(col * introWidth,row * introHeight,introWidth,introHeight,introWholeWidth,introWholeHeight))
+
+        col = col + 1
+        if col >= cols then
+            col = 0
+            row = row + 1
+        
     end
+end
+
     introNumFrame = 1
     introSpeed = 1
-    introScaleY = (love.graphics.getHeight()/introWholeHeight)
+    introScaleY = (love.graphics.getHeight()/introHeight)
     introScaleX = (love.graphics.getWidth()/introWidth)
 
 
