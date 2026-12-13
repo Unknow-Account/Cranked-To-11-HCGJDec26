@@ -5,7 +5,7 @@ function love.load()
     playerFrames = {}
     frame_width = 100
     local frame_height = 40
-    local playerWholeHeight = playerWhole:getHeight()
+    playerWholeHeight = playerWhole:getHeight()
     local playerWholeWidth = playerWhole:getWidth()
     
     for i=0,5 do
@@ -15,7 +15,7 @@ function love.load()
     playerNumFrame = 1
 
     playerX = 200
-    playerY = 400
+    playerY = 350
     playerSpeed = 100
     playerSpeedD = 100
     playerSpeedBoost = 250
@@ -61,7 +61,7 @@ function love.load()
     ballonWhole = love.graphics.newImage("assets/ballon.png")
     ballonFrames = {}
     ballonWidth = 37
-    local ballonWholeHeight = ballonWhole:getHeight()
+    ballonWholeHeight = ballonWhole:getHeight()
     local ballonWholeWidth = ballonWhole:getWidth()
     for i=0,15 do
         table.insert(ballonFrames, love.graphics.newQuad(i*ballonWidth,0,ballonWidth,ballonWholeHeight,ballonWholeWidth, ballonWholeHeight))
@@ -75,6 +75,7 @@ function love.load()
     Diff = 1
 
     groundImg = love.graphics.newImage("assets/ground.png")
+
     debug = true
 end
 
@@ -202,7 +203,9 @@ function love.update(dt)
         ballonX = ballonX-(love.math.random(-1,1)*dt*Diff)
     end
 
-
+    if touchCheck(ballonX,ballonY,ballonWholeHeight,ballonWidth,playerX,playerY,playerWholeHeight,frame_width) then
+        print("touched!")
+    end
 
 
     end
@@ -244,4 +247,19 @@ function hoverCheck(mx,my,iy,ix,is,iw,ih)
     else
         return false
     end
+end
+
+function touchCheck(x1,y1,h1,w1,x2,y2,h2,w2)
+    if 
+    x1 < x2 +w2 and
+    x1 + w1 > x2 and
+    y1 < y2 + h2 and
+    h1 +h1 > y2
+    then
+        return true
+    else return false end
+
+    -- holy formatting omg what did I do 
+
+
 end
