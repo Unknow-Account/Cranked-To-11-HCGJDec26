@@ -35,10 +35,25 @@ function love.load()
     introSpeed = 1
     introScaleY = (love.graphics.getHeight()/introWholeHeight)
     introScaleX = (love.graphics.getWidth()/introWidth)
+    print("Height", love.graphics.getHeight())
+    print("Width", love.graphics.getWidth())
+
+
+    startScreenWhole = love.graphics.newImage("assets/Sprite-bg-0003.png")
+    startScreenFrames = {}
+    local startScreenWidth = 160
+    local startScreenWholeHeight = startScreenWhole:getHeight()
+    local startScreenWholeWidth = startScreenWhole:getWidth()
+    for i=0,27  do
+        table.insert(startScreenFrames, love.graphics.newQuad(i*startScreenWidth, 0, startScreenWidth, startScreenWholeHeight, startScreenWholeWidth, startScreenWholeHeight))
+    end
+    startScreenFrame = 1
+    startScreenScaleX = (love.graphics.getHeight()/startScreenWholeHeight)
+    startScreenScaleY = (love.graphics.getWidth()/startScreenWidth)
+
 end
 
 function love.update(dt)
-    bgMusic:play()
     -- Stage 1, intro --
     if stage == 1 then
         bgMusic:play()
@@ -50,10 +65,24 @@ function love.update(dt)
         if introNumFrame > 7 then
             introSpeed = 10
         end
+
+        if introNumFrame > 37 then
+            introSpeed = 4
+        end
     end
     -- Stage 1 end --
-    -- Stage 2, done w/ intro --  
-    if stage == 2 then    
+    
+    -- Stage 2 Start --
+    if stage == 2 then
+            
+
+
+
+    end    
+    -- Stage 2 End --
+
+    -- Stage 3, done w/ title --  
+    if stage == 3 then    
     if love.keyboard.isDown("d") or love.keyboard.isDown("a") then
         playerNumFrame=playerNumFrame+(dt*10*(math.ceil(playerSpeed/50))/2)
         if playerNumFrame >= 6 then
@@ -84,16 +113,22 @@ function love.update(dt)
 
 
     end
-    -- Stage 2 end--
+    -- Stage 3 end--
 end
 
 function love.draw()
-    love.graphics.draw(playerWhole, playerFrames[math.floor(playerNumFrame)], math.floor(playerX), math.floor(playerY), 0, playerScale, playerScale)
+    
 
     if stage == 1 then
         love.graphics.draw(introWhole, introFrames[math.floor(introNumFrame)], 0, 0, 0, introScaleX, introScaleY)
     end
     
+    if stage == 2 then
+        love.graphics.draw(startScreenWhole, startScreenFrames[math.floor(startScreenFrame)], 0, 0,0, startScreenScaleX, startScreenScaleY)
+    end
     
+    if stage == 3 then
+        love.graphics.draw(playerWhole, playerFrames[math.floor(playerNumFrame)], math.floor(playerX), math.floor(playerY), 0, playerScale, playerScale)
+    end
 end
 
