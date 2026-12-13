@@ -73,6 +73,8 @@ function love.load()
     ballonActive = false
 
     Diff = 1
+
+    groundImg = love.graphics.newImage("assets/ground.png")
     debug = true
 end
 
@@ -228,6 +230,7 @@ function love.draw()
         if ballonActive then 
             love.graphics.draw(ballonWhole,ballonFrames[math.floor(ballonFrame)],ballonX, ballonY, 0, 2, 2)
         end
+        love.graphics.draw(groundImg,0,(love.graphics.getHeight()-(groundImg:getHeight()*startScreenScaleY)),0,startScreenScaleX, startScreenScaleY)
         love.graphics.draw(playerWhole, playerFrames[math.floor(playerNumFrame)], math.floor(playerX), math.floor(playerY), 0, playerScale, playerScale)
 
         
