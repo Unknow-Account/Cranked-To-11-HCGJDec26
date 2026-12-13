@@ -77,6 +77,18 @@ function love.load()
 
     groundImg = love.graphics.newImage("assets/ground.png")
 
+    counterWhole = love.graphics.newImage("assets/counter.png")
+    counterFrames = {}
+    counterWidth = 146
+    counterWholeHeight = counterWhole:getHeight()
+    local counterWholeWidth = counterWhole:getWidth()
+    for i=0,10 do
+        table.insert(counterFrames, love.graphics.newQuad(i*counterWidth,0,counterWidth,counterWholeHeight,counterWholeWidth,counterWholeHeight))
+    end
+    counterFrame = 1
+
+    counterX=600
+    counterY = 200
     debug = true
 end
 
@@ -201,7 +213,7 @@ function love.update(dt)
         if ballonFrame >= (ballonSet+3) then
             ballonFrame = ballonSet
         end
-        ballonX = ballonX-(love.math.random(-1,1)*dt*Diff)
+        ballonX = ballonX-((love.math.random(-4,4)*dt)*((Diff^3)))
 
         if ballonY > love.graphics.getHeight() then
             ballonY = 0
@@ -209,15 +221,24 @@ function love.update(dt)
         end
     end
 
-    if touchCheck(ballonX,ballonY,ballonWholeHeight,ballonWidth,playerX,playerY,playerWholeHeight,frame_width) then
+    if touchCheck(ballonX,ballonY,ballonWholeHeight,ballonWidth,playerX,playerY,playerWholeHeight,frame_width*3) then
         ballonActive = false
-        score = score + (1*Diff)
-        ballonY = 0
+        score = score + (1*math.floor(Diff))
+        ballonY = 0 
         ballonFrame = 1
     end
 
-
+    if love.keyboard.isDown("w") and Diff < 11 then
+        Diff = Diff+1*(dt*10)
+    elseif love.keyboard.isDown("s") and Diff > 0 then
+        Diff = Diff-1*(dt*10)
     end
+    if Diff > 11 then
+        Diff = 11
+    elseif Diff < 1 then
+        Diff = 1
+    end
+end
     -- Stage 3 end--
 end
 
@@ -247,6 +268,7 @@ function love.draw()
         love.graphics.draw(playerWhole, playerFrames[math.floor(playerNumFrame)], math.floor(playerX), math.floor(playerY), 0, playerScale, playerScale)
         love.graphics.print(score,100,500,0,2,2)
         
+        love.graphics.draw(counterWhole,counterFrames[math.floor(Diff)],counterX, counterY, 0,1,1)
     end
 end
 
