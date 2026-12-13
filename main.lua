@@ -1,4 +1,9 @@
 function love.load()
+
+
+
+
+
     stage = 1
     love.graphics.setDefaultFilter("nearest", "nearest")
     playerWhole = love.graphics.newImage("assets/Sprite-0002.png")
@@ -52,9 +57,17 @@ function love.load()
     s2LightingImage = love.graphics.newImage("assets/s2Lighting.png")
     s2LightingSFX = love.audio.newSource("assets/lighting.mp3", "static")
 
+    startButton = love.graphics.newImage("assets/startButton.png")
+    startButtonY = love.graphics.getHeight()
+    startButtonX = 200
+    startButtonScale1 = (2)
+
+
+    debug = true
 end
 
 function love.update(dt)
+    mouseX, mouseY = love.mouse.getPosition()
     -- Stage 1, intro --
     if stage == 1 then
         bgMusic:play()
@@ -70,13 +83,15 @@ function love.update(dt)
         if introNumFrame > 37 then
             introSpeed = 4
         end
+        if love.keyboard.isDown("space") and debug then
+            stage = 2
+        end
     end
     -- Stage 1 end --
-    if love.keyboard.isDown("space") then
-        stage = 2
-    end
+
     -- Stage 2 Start --
     if stage == 2 then
+        bgMusic:play()
         startScreenFrame = startScreenFrame+(dt*10)    
         if startScreenFrame >=28 then
             startScreenFrame = 1
@@ -96,8 +111,26 @@ function love.update(dt)
             s2LightingLock = false
         end
 
+        if startButtonY > 250 then
+            startButtonY = startButtonY - (dt*100)
+        end
 
+        if hoverCheck(mouseX,mouseY,startButtonY,startButtonX,2, startButton:getWidth(), startButton:getHeight()) or love.keyboard.isDown("space") then
+            local addScale = .25
+            startButtonScale2 = startButtonScale1 +addScale
+            startButtonY2 = startButtonY -   (startButtonY*(addScale/8))
+            startButtonX2 = startButtonX - (startButtonX*(addScale/2))
 
+            if love.mouse.isDown(1) or (love.keyboard.isDown("space") and love.keyboard.isDown("w")) then
+                stage = 3
+                bgMusic:stop()
+                s2LightingSFX:stop()
+            end 
+        else
+            startButtonScale2 = startButtonScale1
+            startButtonY2 = startButtonY
+            startButtonX2 = startButtonX
+        end
     end    
     -- Stage 2 End --
 
@@ -144,8 +177,9 @@ function love.draw()
     end
     
     if stage == 2 then
+        love.graphics.draw(startButton, startButtonX2, startButtonY2, 0,  startButtonScale2, startButtonScale2)
         if s2Lighting then
-            love.graphics.draw(s2LightingImage,s2LightingX, 190,0, startScreenScaleX, (startScreenScaleY+.7))
+            love.graphics.draw(s2LightingImage,s2LightingX, 190,0, startScreenScaleX, (startScreenScaleX+.7))
         end
         love.graphics.draw(startScreenWhole, startScreenFrames[math.floor(startScreenFrame)], 0, 0,0, startScreenScaleX, startScreenScaleY)
 
@@ -156,3 +190,11 @@ function love.draw()
     end
 end
 
+
+function hoverCheck(mx,my,iy,ix,is,iw,ih)
+    if mx >= ix and my <= iy+(ih*is) and mx <= ix+(iw*is) and my >= iy then
+        return true
+    else
+        return false
+    end
+end
